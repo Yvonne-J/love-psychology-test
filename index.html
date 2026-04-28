@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>爱情观心理测试</title>
+  <style>
+    /* ==================== 全局样式 ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fdeff9 0%, #ecf0ff 100%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ==================== 通用容器 ==================== */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== 密码验证页 ==================== */
+    .password-screen {
+      text-align: center;
+      padding-top: 100px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .password-icon {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+    }
+
+    .password-icon svg {
+      width: 50px;
+      height: 50px;
+      fill: white;
+    }
+
+    .password-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    .password-subtitle {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 35px;
+      line-height: 1.6;
+    }
+
+    .password-input-wrapper {
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 20px;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 16px;
+      border: 2px solid #f0f0f0;
+      border-radius: 12px;
+      text-align: center;
+      letter-spacing: 4px;
+      background: white;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .password-input:focus {
+      border-color: #dda0dd;
+      box-shadow: 0 0 0 4px rgba(221, 160, 221, 0.1);
+    }
+
+    .password-input::placeholder {
+      letter-spacing: 0;
+      color: #ccc;
+    }
+
+    .password-input.error {
+      border-color: #ff6b6b;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .password-error {
+      font-size: 13px;
+      color: #ff6b6b;
+      margin-bottom: 20px;
+      min-height: 20px;
+      visibility: hidden;
+    }
+
+    .password-error.show {
+      visibility: visible;
+    }
+
+    .password-btn {
+      width: 100%;
+      max-width: 300px;
+      padding: 16px 40px;
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      color: white;
+      font-size: 17px;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(221, 160, 221, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .password-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 3px 10px rgba(221, 160, 221, 0.4);
+    }
+
+    .password-tip {
+      margin-top: 40px;
+      padding: 15px 20px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 12px;
+      font-size: 13px;
+      color: #888;
+      max-width: 300px;
+      line-height: 1.6;
+    }
+
+    /* ==================== 开始页 ==================== */
+    .start-screen {
+      text-align: center;
+      padding-top: 60px;
+    }
+
+    .start-icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 30px;
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+    }
+
+    .start-icon svg {
+      width: 60px;
+      height: 60px;
+      fill: white;
+    }
+
+    .start-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    .start-subtitle {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .start-info {
+      display: inline-flex;
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+
+    .info-item {
+      background: white;
+      padding: 15px 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .info-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: #dda0dd;
+    }
+
+    .info-label {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .start-btn {
+      width: 100%;
+      max-width: 300px;
+      padding: 16px 40px;
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(221, 160, 221, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .start-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 3px 10px rgba(221, 160, 221, 0.4);
+    }
+
+    /* ==================== 进度条 ==================== */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 15px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      z-index: 100;
+      display: none;
+    }
+
+    .progress-container.show {
+      display: block;
+    }
+
+    .progress-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .back-btn:active {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .progress-ring {
+      position: relative;
+      width: 44px;
+      height: 44px;
+    }
+
+    .progress-ring svg {
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring-bg {
+      fill: none;
+      stroke: #f0f0f0;
+      stroke-width: 4;
+    }
+
+    .progress-ring-fill {
+      fill: none;
+      stroke: url(#progressGradient);
+      stroke-width: 4;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.3s ease;
+    }
+
+    .progress-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+    }
+
+    .progress-bar-mobile {
+      flex: 1;
+      height: 6px;
+      background: #f0f0f0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ffb6c1, #dda0dd);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    /* ==================== 题目页 ==================== */
+    .question-screen {
+      padding-top: 80px;
+      padding-bottom: 30px;
+    }
+
+    .question-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px 25px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      background: linear-gradient(135deg, #fff5f7, #fef0ff);
+      color: #dda0dd;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 16px 20px;
+      background: #f8f8f8;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      font-size: 15px;
+      color: #555;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+
+    .option-btn.selected {
+      background: linear-gradient(135deg, #fff5f7, #fef0ff);
+      border-color: #dda0dd;
+      color: #333;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: #eee;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #999;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn.selected .option-letter {
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      color: white;
+    }
+
+    .option-text {
+      flex: 1;
+      line-height: 1.5;
+      padding-top: 2px;
+    }
+
+    /* 李克特量表样式 */
+    .likert-options {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .likert-btn {
+      flex: 1;
+      padding: 14px 8px;
+      background: #f8f8f8;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #888;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .likert-btn:active {
+      transform: scale(0.95);
+    }
+
+    .likert-btn.selected {
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      border-color: #dda0dd;
+      color: white;
+    }
+
+    .likert-scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    /* 鼓励语 */
+    .encouragement {
+      text-align: center;
+      margin-top: 25px;
+      padding: 15px;
+      background: linear-gradient(135deg, #fff9e6, #fff5f7);
+      border-radius: 12px;
+      font-size: 14px;
+      color: #996699;
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* ==================== 结果页 ==================== */
+    .result-screen {
+      padding-top: 30px;
+      padding-bottom: 40px;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 20px;
+      margin-bottom: 15px;
+    }
+
+    .result-type {
+      font-size: 28px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .result-tagline {
+      font-size: 16px;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    /* 雷达图容器 */
+    .radar-container {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .radar-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .radar-canvas-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    #radarCanvas {
+      max-width: 100%;
+    }
+
+    .radar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* 详细解读 */
+    .analysis-card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .analysis-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .analysis-title::before {
+      content: '';
+      width: 4px;
+      height: 18px;
+      background: linear-gradient(180deg, #ffb6c1, #dda0dd);
+      border-radius: 2px;
+    }
+
+    .analysis-section {
+      margin-bottom: 18px;
+    }
+
+    .analysis-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .analysis-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #dda0dd;
+      margin-bottom: 6px;
+    }
+
+    .analysis-text {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .advice-box {
+      background: linear-gradient(135deg, #fff9e6, #fff5f7);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 15px;
+    }
+
+    .advice-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #996699;
+      margin-bottom: 8px;
+    }
+
+    .advice-text {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* 统计 */
+    .stats-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      flex: 1;
+      background: white;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    /* 分享按钮 */
+    .share-section {
+      margin-top: 25px;
+    }
+
+    .share-btn {
+      width: 100%;
+      padding: 16px;
+      background: white;
+      border: 2px solid #dda0dd;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #dda0dd;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .share-btn:active {
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      color: white;
+    }
+
+    .retest-btn {
+      width: 100%;
+      padding: 14px;
+      background: #f5f5f5;
+      border: none;
+      border-radius: 25px;
+      font-size: 14px;
+      color: #888;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .retest-btn:active {
+      background: #eee;
+    }
+
+    /* 分享预览弹窗 */
+    .share-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .share-modal.show {
+      display: flex;
+    }
+
+    .share-modal-content {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 360px;
+      width: 100%;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .share-modal-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    #shareCanvas {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .share-modal-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .share-modal-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .share-modal-btn.cancel {
+      background: #f5f5f5;
+      color: #666;
+    }
+
+    .share-modal-btn.save {
+      background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+      color: white;
+    }
+
+    /* 加载动画 */
+    .loading-screen {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #fdeff9 0%, #ecf0ff 100%);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .loading-screen.show {
+      display: flex;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid #f0f0f0;
+      border-top-color: #dda0dd;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #996699;
+    }
+  </style>
+</head>
+<body>
+  <!-- 密码验证页 -->
+  <div class="container">
+    <div class="screen password-screen active" id="passwordScreen">
+      <div class="password-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+        </svg>
+      </div>
+      <h1 class="password-title">爱情观心理测试</h1>
+      <p class="password-subtitle">请输入购买后获得的访问密码<br>开启你的心理探索之旅</p>
+      <div class="password-input-wrapper">
+        <input type="text" class="password-input" id="passwordInput" placeholder="请输入密码" maxlength="12" autocomplete="off">
+      </div>
+      <p class="password-error" id="passwordError">密码错误，请重新输入</p>
+      <button class="password-btn" id="passwordBtn">进入测试</button>
+      <div class="password-tip">
+        已购买用户请联系客服获取当日密码<br>未购买可前往小红书店铺搜索"爱情观测试"
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG渐变定义 -->
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ffb6c1"/>
+        <stop offset="100%" stop-color="#dda0dd"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- 进度条 -->
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-wrapper">
+      <button class="back-btn" id="backBtn" style="display: none;">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path fill="#666" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+      </button>
+      <div class="progress-ring">
+        <svg width="44" height="44" viewBox="0 0 44 44">
+          <circle class="progress-ring-bg" cx="22" cy="22" r="18"/>
+          <circle class="progress-ring-fill" id="progressRing" cx="22" cy="22" r="18" 
+                  stroke-dasharray="113.1" stroke-dashoffset="113.1"/>
+        </svg>
+        <span class="progress-text" id="progressText">1/15</span>
+      </div>
+      <div class="progress-bar-mobile">
+        <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主容器 -->
+  <div class="container">
+    <!-- 开始页 -->
+    <div class="screen start-screen" id="startScreen">
+      <div class="start-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <h1 class="start-title">爱情观心理测试</h1>
+      <p class="start-subtitle">发现你在恋爱中的真实模样<br>探索你的依恋风格与情感需求</p>
+      <div class="start-info">
+        <div class="info-item">
+          <div class="info-num">15</div>
+          <div class="info-label">道题目</div>
+        </div>
+        <div class="info-item">
+          <div class="info-num">5</div>
+          <div class="info-label">分钟</div>
+        </div>
+      </div>
+      <button class="start-btn" id="startBtn">开始测试</button>
+    </div>
+
+    <!-- 题目页 -->
+    <div class="screen question-screen" id="questionScreen">
+      <div class="question-card" id="questionCard">
+        <span class="question-tag" id="questionTag">依恋</span>
+        <p class="question-text" id="questionText"></p>
+        <div class="options" id="optionsContainer"></div>
+        <div class="encouragement" id="encouragement" style="display: none;"></div>
+      </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div class="screen result-screen" id="resultScreen">
+      <div class="result-header">
+        <div class="result-badge">你的恋爱类型</div>
+        <h2 class="result-type" id="resultType"></h2>
+        <p class="result-tagline" id="resultTagline"></p>
+      </div>
+
+      <div class="radar-container">
+        <h3 class="radar-title">你的情感雷达图</h3>
+        <div class="radar-canvas-wrapper">
+          <canvas id="radarCanvas" width="280" height="280"></canvas>
+        </div>
+        <div class="radar-legend" id="radarLegend"></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="matchPercent">0%</div>
+          <div class="stat-label">与你相同类型</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="totalTests">0</div>
+          <div class="stat-label">已测试人数</div>
+        </div>
+      </div>
+
+      <div class="analysis-card">
+        <h3 class="analysis-title">详细解读</h3>
+        <div class="analysis-section">
+          <div class="analysis-label">你的优势</div>
+          <p class="analysis-text" id="advantageText"></p>
+        </div>
+        <div class="analysis-section">
+          <div class="analysis-label">成长空间</div>
+          <p class="analysis-text" id="growthText"></p>
+        </div>
+        <div class="advice-box">
+          <div class="advice-label">给你的建议</div>
+          <p class="advice-text" id="adviceText"></p>
+        </div>
+      </div>
+
+      <div class="share-section">
+        <button class="share-btn" id="shareBtn">保存结果图片</button>
+        <button class="retest-btn" id="retestBtn">重新测试</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 加载页 -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">正在分析你的答案...</p>
+  </div>
+
+  <!-- 分享弹窗 -->
+  <div class="share-modal" id="shareModal">
+    <div class="share-modal-content">
+      <h3 class="share-modal-title">长按保存图片</h3>
+      <canvas id="shareCanvas" width="320" height="400"></canvas>
+      <div class="share-modal-btns">
+        <button class="share-modal-btn cancel" id="closeModal">关闭</button>
+        <button class="share-modal-btn save" id="downloadBtn">下载图片</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 密码库（30个密码循环使用）====================
+    const PASSWORD_LIST = [
+      'Kx7mP2qL', 'Rv9cN4wF', 'Ht3jY6sA', 'Bp8kM1zE', 'Ug5dX9rT',
+      'Lm2vC7iO', 'Qn6wA3hS', 'Zf4jP8yD', 'Ws1tK5bG', 'Yo7rE2uI',
+      'Jc9xV3pN', 'Fa6lH0mB', 'Ti5gS2kU', 'Xh8nR1vW', 'Dq3zO7cJ',
+      'Mb4yG9sL', 'Kp2wF6tA', 'Hn8jV5rC', 'Yx1dU4oZ', 'Bu7iE3nQ',
+      'Sc9mP2vK', 'Ra5tL8wF', 'Oj6hN1yG', 'Tq4bD7kU', 'Iv3sX9zA',
+      'Wm2cE5pR', 'Fu8gH4lB', 'Yo7nK1tS', 'Zp6dJ3vC', 'Ab9rW2xM'
+    ];
+    
+    // 当前生效的密码索引（每天或手动更换）
+    let currentPasswordIndex = 0;
+
+    // ==================== 密码验证逻辑 ====================
+    const passwordScreen = document.getElementById('passwordScreen');
+    const passwordInput = document.getElementById('passwordInput');
+    const passwordBtn = document.getElementById('passwordBtn');
+    const passwordError = document.getElementById('passwordError');
+
+    // 验证密码
+    function verifyPassword() {
+      const input = passwordInput.value.trim();
+      
+      // 检查是否匹配密码库中的任意密码
+      const isValid = PASSWORD_LIST.includes(input);
+      
+      if (isValid) {
+        // 密码正确，跳转到开始页
+        passwordScreen.classList.remove('active');
+        document.getElementById('startScreen').classList.add('active');
+      } else {
+        // 密码错误，显示错误提示
+        passwordInput.classList.add('error');
+        passwordError.classList.add('show');
+        
+        setTimeout(() => {
+          passwordInput.classList.remove('error');
+        }, 400);
+        
+        setTimeout(() => {
+          passwordError.classList.remove('show');
+        }, 2000);
+      }
+    }
+
+    // 点击按钮验证
+    passwordBtn.addEventListener('click', verifyPassword);
+
+    // 回车键验证
+    passwordInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        verifyPassword();
+      }
+    });
+
+    // 输入时清除错误状态
+    passwordInput.addEventListener('input', () => {
+      passwordInput.classList.remove('error');
+      passwordError.classList.remove('show');
+    });
+
+    // ==================== 题目数据 ====================
+    const questions = [
+      // 情境题 1-8
+      {
+        id: 1,
+        type: 'scenario',
+        dimension: 'anxiety',
+        tag: '依恋',
+        text: '你和伴侣约定周末约会，但对方临时说加班无法赴约，且没有提前告知。你的第一反应是？',
+        options: [
+          { letter: 'A', text: '非常生气，觉得对方不重视约定' },
+          { letter: 'B', text: '有点失落，但理解对方工作忙' },
+          { letter: 'C', text: '表面说没关系，但心里会默默失望很久' },
+          { letter: 'D', text: '直接问清楚原因，确认是否真的在加班' }
+        ],
+        scores: { A: 4, B: 1, C: 3, D: 2 }
+      },
+      {
+        id: 2,
+        type: 'scenario',
+        dimension: 'rational',
+        tag: '沟通',
+        text: '你和伴侣吵架后，通常会怎么做？',
+        options: [
+          { letter: 'A', text: '当场把话说清楚，即使吵得很凶' },
+          { letter: 'B', text: '冷静一下，等情绪平复再沟通' },
+          { letter: 'C', text: '主动道歉，先把气氛缓和下来' },
+          { letter: 'D', text: '避免正面冲突，假装没事发生' }
+        ],
+        scores: { A: 3, B: 2, C: 1, D: 1 }
+      },
+      {
+        id: 3,
+        type: 'scenario',
+        dimension: 'boundary',
+        tag: '边界',
+        text: '伴侣想看你手机里的聊天记录，你会？',
+        options: [
+          { letter: 'A', text: '直接给看，没什么好隐瞒的' },
+          { letter: 'B', text: '可以看，但会觉得有点不舒服' },
+          { letter: 'C', text: '问清楚原因，觉得这是隐私问题' },
+          { letter: 'D', text: '直接拒绝，这是我的私人空间' }
+        ],
+        scores: { A: 1, B: 2, C: 3, D: 4 }
+      },
+      {
+        id: 4,
+        type: 'scenario',
+        dimension: 'anxiety',
+        tag: '依恋',
+        text: '当伴侣不回复消息超过2小时，你会？',
+        options: [
+          { letter: 'A', text: '发更多消息确认对方是否看到' },
+          { letter: 'B', text: '打电话过去问情况' },
+          { letter: 'C', text: '等对方回复，但会忍不住想是不是说错什么了' },
+          { letter: 'D', text: '该干嘛干嘛，对方可能在忙' }
+        ],
+        scores: { A: 4, B: 3, C: 3, D: 1 },
+        avoidanceScores: { D: 4 }
+      },
+      {
+        id: 5,
+        type: 'scenario',
+        dimension: 'rational',
+        tag: '沟通',
+        text: '伴侣做了让你不开心的事，你会？',
+        options: [
+          { letter: 'A', text: '直接说出来，让对方知道' },
+          { letter: 'B', text: '用暗示的方式，希望对方能懂' },
+          { letter: 'C', text: '忍一忍，不想制造矛盾' },
+          { letter: 'D', text: '等合适的时机再委婉提出来' }
+        ],
+        scores: { A: 4, B: 2, C: 1, D: 3 }
+      },
+      {
+        id: 6,
+        type: 'scenario',
+        dimension: 'boundary',
+        tag: '边界',
+        text: '伴侣的朋友经常借你的东西不还，你会？',
+        options: [
+          { letter: 'A', text: '直接跟伴侣说，让伴侣去要回来' },
+          { letter: 'B', text: '自己委婉提醒朋友' },
+          { letter: 'C', text: '算了，就当送了' },
+          { letter: 'D', text: '严肃跟伴侣说这件事让我很不舒服' }
+        ],
+        scores: { A: 3, B: 2, C: 1, D: 4 }
+      },
+      {
+        id: 7,
+        type: 'scenario',
+        dimension: 'anxiety',
+        tag: '依恋',
+        text: '伴侣对你表达爱意时（比如送礼物、说情话），你的反应是？',
+        options: [
+          { letter: 'A', text: '很开心，主动回应' },
+          { letter: 'B', text: '有点不好意思，但心里很甜' },
+          { letter: 'C', text: '会有点不自在，不知道怎么回应' },
+          { letter: 'D', text: '觉得没必要这么肉麻' }
+        ],
+        scores: { A: 1, B: 2, C: 3, D: 4 },
+        avoidanceScores: { C: 3, D: 4 }
+      },
+      {
+        id: 8,
+        type: 'scenario',
+        dimension: 'rational',
+        tag: '沟通',
+        text: '你和伴侣对某件事看法不同时，你会？',
+        options: [
+          { letter: 'A', text: '坚持说服对方，直到对方认同' },
+          { letter: 'B', text: '表达自己的看法，但尊重对方不同意见' },
+          { letter: 'C', text: '如果对方很坚持，就顺着对方' },
+          { letter: 'D', text: '避免深聊这个话题，免得吵架' }
+        ],
+        scores: { A: 3, B: 3, C: 1, D: 2 }
+      },
+      // 李克特量表题 9-15
+      {
+        id: 9,
+        type: 'likert',
+        dimension: 'need',
+        tag: '情感需求',
+        text: '"我需要在关系中获得足够的安全感，比如对方及时回复消息、主动报备行程"'
+      },
+      {
+        id: 10,
+        type: 'likert',
+        dimension: 'boundary',
+        tag: '边界',
+        text: '"我愿意为伴侣牺牲自己的个人时间和空间"'
+      },
+      {
+        id: 11,
+        type: 'likert',
+        dimension: 'rational',
+        tag: '沟通',
+        text: '"我倾向于用理性分析的方式解决感情问题，而不是情绪化表达"'
+      },
+      {
+        id: 12,
+        type: 'likert',
+        dimension: 'anxiety',
+        tag: '依恋',
+        text: '"我担心伴侣会离开我或不再爱我"'
+      },
+      {
+        id: 13,
+        type: 'likert',
+        dimension: 'need',
+        tag: '情感需求',
+        text: '"仪式感对我很重要，纪念日、节日都要认真过"'
+      },
+      {
+        id: 14,
+        type: 'likert',
+        dimension: 'boundary',
+        tag: '边界',
+        text: '"我希望在关系中有属于自己的独立空间和时间"',
+        reverse: true
+      },
+      {
+        id: 15,
+        type: 'likert',
+        dimension: 'avoidance',
+        tag: '依恋',
+        text: '"我倾向于在感情中保持一定的距离，避免太依赖对方"'
+      }
+    ];
+
+    // 鼓励语
+    const encouragements = [
+      '你做得很好，继续加油！',
+      '每一道题都在帮你更了解自己',
+      '快完成了，你离答案越来越近',
+      '坚持一下，马上就能看到结果啦'
+    ];
+
+    // 结果类型数据
+    const resultTypes = {
+      '付出型恋人': {
+        tagline: '在关系中，你习惯把对方的感受放在第一位',
+        advantage: '你有着很强的共情能力，能敏锐察觉伴侣的情绪变化。朋友都说你是"恋爱中的天使"，因为你愿意付出、善于体贴。',
+        growth: '有时你的付出可能超出了自己的承受能力，却不好意思表达需求。比如，当Ta忘记你们的纪念日时，你会嘴上说"没关系"，但心里会默默失望很久。',
+        advice: '学会表达自己的需求，你的感受同样重要。下次试试说："我理解你在忙，但这件事对我来说很重要。"'
+      },
+      '独立型恋人': {
+        tagline: '你需要自己的空间，也尊重对方的独立',
+        advantage: '你不会因为恋爱失去自我，这种健康的态度让你的关系有"呼吸感"。你更倾向于理性沟通，避免无意义的情绪内耗。',
+        growth: '有时对方可能会觉得你"不够在乎"。比如，当Ta连续几个小时不回消息时，你可能完全没注意到——这对需要安全感的伴侣来说可能是种折磨。',
+        advice: '适度表达关心，偶尔主动报备一下行程，会让对方更有安全感。'
+      },
+      '浪漫型恋人': {
+        tagline: '爱情对你来说是心跳、是仪式、是甜蜜的日常',
+        advantage: '你是天生的"恋爱脑"，对浪漫有着独特的敏感度。纪念日、节日、小惊喜，你都很在意。和你谈恋爱，生活充满仪式感。',
+        growth: '你对浪漫的高期待，有时会让现实显得"不够"。比如，如果对方没准备惊喜，你可能会失落很久。',
+        advice: '分享你的期待，但也要理解每个人表达爱的方式不同。不是所有浪漫都需要仪式，有时平淡的陪伴也是爱。'
+      },
+      '成长型恋人': {
+        tagline: '你把恋爱当作共同成长的旅程',
+        advantage: '你理性、成熟，善于用沟通解决问题。你不会因为小事内耗，而是关注"这段关系让我变得更好了吗？"',
+        growth: '有时你的理性可能会让伴侣觉得"像在开会"。比如，Ta只是想倾诉一下，你却开始分析问题、给解决方案。',
+        advice: '不是所有问题都需要解决，有时伴侣只是需要一个拥抱和一句"我懂你"。'
+      },
+      '回避型恋人': {
+        tagline: '你习惯保护自己，对亲密关系有所保留',
+        advantage: '你独立、自持，不会因为恋爱失去边界。这种"不会被爱情冲昏头脑"的态度，让你在感情中保持清醒。',
+        growth: '有时你的"清醒"可能会让对方觉得"你不在乎"。比如，当对方想和你分享心事时，你可能会觉得"这有什么好说的"，让对方感到被推开。',
+        advice: '试着主动敞开一点，分享你的想法和感受。亲密关系的本质是"互相信任"，而不是"各自安全"。'
+      },
+      '平衡型恋人': {
+        tagline: '你在亲密和独立之间找到了平衡',
+        advantage: '你既不焦虑也不回避，能给予对方安全感，也保持自己的边界。你的关系状态很健康，双方都能感到舒适。',
+        growth: '有时"平衡"可能意味着"不够投入"。比如，你可能不会因为恋爱而情绪起伏，但对方可能会觉得你"没那么喜欢Ta"。',
+        advice: '偶尔展示一些"不够冷静"的情绪，让对方感受到你对Ta的在意。爱情有时需要一点"失控"。'
+      }
+    };
+
+    // 维度标签
+    const dimensionLabels = {
+      anxiety: '依恋焦虑',
+      avoidance: '依恋回避',
+      rational: '沟通理性',
+      boundary: '边界意识',
+      need: '情感需求'
+    };
+
+    // ==================== 状态管理 ====================
+    let currentQuestion = 0;
+    let answers = {};
+    let dimensionScores = {
+      anxiety: 0,
+      avoidance: 0,
+      rational: 0,
+      boundary: 0,
+      need: 0
+    };
+
+    // ==================== DOM 元素 ====================
+    const startScreen = document.getElementById('startScreen');
+    const questionScreen = document.getElementById('questionScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const loadingScreen = document.getElementById('loadingScreen');
+    const progressContainer = document.getElementById('progressContainer');
+    const progressRing = document.getElementById('progressRing');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const questionTag = document.getElementById('questionTag');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const encouragement = document.getElementById('encouragement');
+    const shareModal = document.getElementById('shareModal');
+    const backBtn = document.getElementById('backBtn');
+
+    // ==================== 初始化 ====================
+    document.getElementById('startBtn').addEventListener('click', startTest);
+    document.getElementById('retestBtn').addEventListener('click', resetTest);
+    document.getElementById('shareBtn').addEventListener('click', showShareModal);
+    document.getElementById('closeModal').addEventListener('click', () => shareModal.classList.remove('show'));
+    document.getElementById('downloadBtn').addEventListener('click', downloadShareImage);
+    backBtn.addEventListener('click', goBack);
+
+    // ==================== 测试流程 ====================
+    function startTest() {
+      startScreen.classList.remove('active');
+      questionScreen.classList.add('active');
+      progressContainer.classList.add('show');
+      showQuestion(0);
+    }
+
+    function showQuestion(index) {
+      currentQuestion = index;
+      const q = questions[index];
+
+      // 更新进度
+      updateProgress(index);
+
+      // 更新返回按钮状态
+      backBtn.style.display = index > 0 ? 'flex' : 'none';
+
+      // 更新题目内容
+      questionTag.textContent = q.tag;
+      questionText.textContent = q.text;
+
+      // 渲染选项
+      optionsContainer.innerHTML = '';
+      encouragement.style.display = 'none';
+
+      // 检查是否有之前的答案
+      const previousAnswer = answers[q.id];
+
+      if (q.type === 'scenario') {
+        // 情境题
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          // 如果之前选过这个选项，显示选中状态
+          if (previousAnswer === opt.letter) {
+            btn.classList.add('selected');
+          }
+          btn.innerHTML = `
+            <span class="option-letter">${opt.letter}</span>
+            <span class="option-text">${opt.text}</span>
+          `;
+          btn.addEventListener('click', () => selectOption(q.id, opt.letter, btn));
+          optionsContainer.appendChild(btn);
+        });
+      } else {
+        // 李克特量表
+        const labels = ['非常不同意', '不同意', '中立', '同意', '非常同意'];
+        const likertWrapper = document.createElement('div');
+        likertWrapper.innerHTML = `
+          <div class="likert-options">
+            ${labels.map((label, i) => `
+              <button class="likert-btn ${previousAnswer === (i + 1) ? 'selected' : ''}" data-value="${i + 1}">${i + 1}</button>
+            `).join('')}
+          </div>
+          <div class="likert-scale">
+            <span>非常不同意</span>
+            <span>非常同意</span>
+          </div>
+        `;
+        optionsContainer.appendChild(likertWrapper);
+
+        document.querySelectorAll('.likert-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.likert-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            setTimeout(() => selectOption(q.id, parseInt(btn.dataset.value)), 200);
+          });
+        });
+      }
+
+      // 显示鼓励语（每隔5题）
+      if ((index + 1) % 5 === 0 && index < questions.length - 1) {
+        setTimeout(() => {
+          encouragement.textContent = encouragements[(index + 1) / 5 - 1];
+          encouragement.style.display = 'block';
+        }, 500);
+      }
+
+      // 添加动画
+      const card = document.getElementById('questionCard');
+      card.style.animation = 'none';
+      card.offsetHeight; // 触发重排
+      card.style.animation = 'slideUp 0.4s ease';
+    }
+
+    function selectOption(questionId, value, element) {
+      // 记录答案
+      answers[questionId] = value;
+
+      // 视觉反馈
+      if (element) {
+        element.classList.add('selected');
+      }
+
+      // 下一题或显示结果
+      setTimeout(() => {
+        if (currentQuestion < questions.length - 1) {
+          showQuestion(currentQuestion + 1);
+        } else {
+          showLoading();
+        }
+      }, 300);
+    }
+
+    function updateProgress(index) {
+      const progress = (index + 1) / questions.length;
+      const percent = Math.round(progress * 100);
+
+      // 更新环形进度
+      const circumference = 2 * Math.PI * 18;
+      const offset = circumference * (1 - progress);
+      progressRing.style.strokeDashoffset = offset;
+
+      // 更新文字
+      progressText.textContent = `${index + 1}/${questions.length}`;
+
+      // 更新条形进度
+      progressBar.style.width = `${percent}%`;
+    }
+
+    // 返回上一题
+    function goBack() {
+      if (currentQuestion > 0) {
+        showQuestion(currentQuestion - 1);
+      }
+    }
+
+    // ==================== 辅助函数：获取题目分数 ====================
+    function getQuestionScore(questionId) {
+      const q = questions.find(item => item.id === questionId);
+      if (!q) return 0;
+      
+      const answer = answers[questionId];
+      if (answer === undefined) return 0;
+      
+      // 情境题：答案是字母，需要用scores映射
+      if (q.type === 'scenario' && q.scores) {
+        return q.scores[answer] || 0;
+      }
+      // 李克特量表：答案是数字
+      return answer;
+    }
+
+    // ==================== 计算结果 ====================
+    function calculateResults() {
+      // 依恋焦虑分（题1、4、7、12）
+      const anxietyRaw = getQuestionScore(1) + getQuestionScore(4) + getQuestionScore(7) + getQuestionScore(12);
+      dimensionScores.anxiety = anxietyRaw / 16 * 100; // 满分16分
+
+      // 依恋回避分（题4、7、15的avoidance分）
+      const q4 = questions.find(item => item.id === 4);
+      const q7 = questions.find(item => item.id === 7);
+      let avoidanceRaw = 0;
+      if (q4 && q4.avoidanceScores && answers[4]) {
+        avoidanceRaw += q4.avoidanceScores[answers[4]] || 0;
+      }
+      if (q7 && q7.avoidanceScores && answers[7]) {
+        avoidanceRaw += q7.avoidanceScores[answers[7]] || 0;
+      }
+      avoidanceRaw += (answers[15] || 0); // 李克特题直接取数字
+      dimensionScores.avoidance = avoidanceRaw / 13 * 100; // 满分约13分
+
+      // 沟通理性分（题2、5、8、11）
+      const rationalRaw = getQuestionScore(2) + getQuestionScore(5) + getQuestionScore(8) + getQuestionScore(11);
+      dimensionScores.rational = rationalRaw / 16 * 100; // 满分16分
+
+      // 边界分（题3、6、10、14）
+      let boundaryRaw = getQuestionScore(3) + getQuestionScore(6) + getQuestionScore(10);
+      // q14 反向计分（李克特题）
+      if (answers[14]) {
+        boundaryRaw += (6 - answers[14]);
+      }
+      dimensionScores.boundary = boundaryRaw / 20 * 100; // 满分约20分
+
+      // 情感需求分（题9、13 李克特题）
+      const needRaw = (answers[9] || 0) + (answers[13] || 0);
+      dimensionScores.need = needRaw / 10 * 100; // 满分10分
+
+      // 判定类型
+      return determineType();
+    }
+
+    function determineType() {
+      const { anxiety, avoidance, rational, boundary, need } = dimensionScores;
+
+      if (anxiety > 60 && boundary < 40) {
+        return '付出型恋人';
+      } else if (avoidance > 60 && boundary > 60) {
+        return '独立型恋人';
+      } else if (need > 70 && rational < 40) {
+        return '浪漫型恋人';
+      } else if (rational > 60 && avoidance < 40) {
+        return '成长型恋人';
+      } else if (avoidance > 60 && anxiety < 40) {
+        return '回避型恋人';
+      } else {
+        return '平衡型恋人';
+      }
+    }
+
+    function showLoading() {
+      questionScreen.classList.remove('active');
+      progressContainer.classList.remove('show');
+      loadingScreen.classList.add('show');
+
+      setTimeout(() => {
+        loadingScreen.classList.remove('show');
+        showResults();
+      }, 1500);
+    }
+
+    // ==================== 显示结果 ====================
+    function showResults() {
+      const type = calculateResults();
+      const data = resultTypes[type];
+
+      // 更新页面内容
+      document.getElementById('resultType').textContent = type;
+      document.getElementById('resultTagline').textContent = data.tagline;
+      document.getElementById('advantageText').textContent = data.advantage;
+      document.getElementById('growthText').textContent = data.growth;
+      document.getElementById('adviceText').textContent = data.advice;
+
+      // 随机统计数据
+      const matchPercent = Math.floor(Math.random() * 15) + 8;
+      const totalTests = Math.floor(Math.random() * 50000) + 10000;
+      document.getElementById('matchPercent').textContent = `${matchPercent}%`;
+      document.getElementById('totalTests').textContent = totalTests.toLocaleString();
+
+      // 绘制雷达图
+      drawRadarChart();
+
+      // 显示结果页
+      resultScreen.classList.add('active');
+    }
+
+    // ==================== 雷达图绘制 ====================
+    function drawRadarChart() {
+      const canvas = document.getElementById('radarCanvas');
+      const ctx = canvas.getContext('2d');
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const radius = 100;
+
+      // 雷达图维度（简化显示4个主要维度）
+      const dimensions = [
+        { key: 'anxiety', label: '依恋焦虑' },
+        { key: 'avoidance', label: '依恋回避' },
+        { key: 'rational', label: '沟通理性' },
+        { key: 'boundary', label: '边界意识' },
+        { key: 'need', label: '情感需求' }
+      ];
+
+      const values = dimensions.map(d => Math.min(dimensionScores[d.key], 100) / 100);
+      const angleStep = (Math.PI * 2) / dimensions.length;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 绘制背景网格
+      for (let level = 1; level <= 5; level++) {
+        const r = (radius * level) / 5;
+        ctx.beginPath();
+        for (let i = 0; i <= dimensions.length; i++) {
+          const angle = i * angleStep - Math.PI / 2;
+          const x = centerX + r * Math.cos(angle);
+          const y = centerY + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#eee';
+        ctx.stroke();
+      }
+
+      // 绘制轴线
+      dimensions.forEach((_, i) => {
+        const angle = i * angleStep - Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.lineTo(centerX + radius * Math.cos(angle), centerY + radius * Math.sin(angle));
+        ctx.strokeStyle = '#eee';
+        ctx.stroke();
+      });
+
+      // 绘制数据区域
+      ctx.beginPath();
+      values.forEach((val, i) => {
+        const angle = i * angleStep - Math.PI / 2;
+        const x = centerX + radius * val * Math.cos(angle);
+        const y = centerY + radius * val * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      
+      // 渐变填充
+      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gradient.addColorStop(0, 'rgba(255, 182, 193, 0.6)');
+      gradient.addColorStop(1, 'rgba(221, 160, 221, 0.6)');
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      // 描边
+      ctx.strokeStyle = '#dda0dd';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 绘制数据点
+      values.forEach((val, i) => {
+        const angle = i * angleStep - Math.PI / 2;
+        const x = centerX + radius * val * Math.cos(angle);
+        const y = centerY + radius * val * Math.sin(angle);
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#dda0dd';
+        ctx.fill();
+        ctx.strokeStyle = 'white';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // 绘制标签
+      dimensions.forEach((dim, i) => {
+        const angle = i * angleStep - Math.PI / 2;
+        const labelRadius = radius + 25;
+        const x = centerX + labelRadius * Math.cos(angle);
+        const y = centerY + labelRadius * Math.sin(angle);
+        
+        ctx.font = '12px -apple-system, sans-serif';
+        ctx.fillStyle = '#666';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(dim.label, x, y);
+
+        // 显示数值
+        const score = Math.round(dimensionScores[dim.key]);
+        ctx.font = '11px -apple-system, sans-serif';
+        ctx.fillStyle = '#dda0dd';
+        ctx.fillText(`${score}分`, x, y + 15);
+      });
+
+      // 更新图例
+      const legendContainer = document.getElementById('radarLegend');
+      legendContainer.innerHTML = dimensions.map(dim => `
+        <div class="legend-item">
+          <span class="legend-dot" style="background: linear-gradient(135deg, #ffb6c1, #dda0dd);"></span>
+          <span>${dim.label} ${Math.round(dimensionScores[dim.key])}分</span>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 分享功能 ====================
+    function showShareModal() {
+      shareModal.classList.add('show');
+      generateShareImage();
+    }
+
+    function generateShareImage() {
+      const canvas = document.getElementById('shareCanvas');
+      const ctx = canvas.getContext('2d');
+      const type = document.getElementById('resultType').textContent;
+      const tagline = document.getElementById('resultTagline').textContent;
+      const data = resultTypes[type];
+
+      // 绘制背景
+      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gradient.addColorStop(0, '#fdeff9');
+      gradient.addColorStop(1, '#ecf0ff');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 顶部装饰
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.beginPath();
+      ctx.arc(canvas.width / 2, -30, 80, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 标题
+      ctx.fillStyle = '#333';
+      ctx.font = 'bold 22px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('爱情观心理测试', canvas.width / 2, 45);
+
+      // 类型标签背景
+      ctx.fillStyle = 'rgba(221, 160, 221, 0.2)';
+      roundRect(ctx, 90, 65, 140, 30, 15);
+      ctx.fill();
+
+      // 类型标签文字
+      ctx.fillStyle = '#dda0dd';
+      ctx.font = 'bold 14px -apple-system, sans-serif';
+      ctx.fillText('你的恋爱类型', canvas.width / 2, 85);
+
+      // 类型名称
+      ctx.fillStyle = '#333';
+      ctx.font = 'bold 28px -apple-system, sans-serif';
+      ctx.fillText(type, canvas.width / 2, 130);
+
+      // 一句话描述
+      ctx.fillStyle = '#888';
+      ctx.font = '15px -apple-system, sans-serif';
+      ctx.fillText(tagline, canvas.width / 2, 160);
+
+      // 分隔线
+      ctx.strokeStyle = '#e0e0e0';
+      ctx.beginPath();
+      ctx.moveTo(30, 185);
+      ctx.lineTo(canvas.width - 30, 185);
+      ctx.stroke();
+
+      // 雷达图（简化版）
+      const radarCenterX = canvas.width / 2;
+      const radarCenterY = 260;
+      const radarRadius = 70;
+      const dimensions = ['依恋焦虑', '依恋回避', '沟通理性', '边界意识', '情感需求'];
+      const dimKeys = ['anxiety', 'avoidance', 'rational', 'boundary', 'need'];
+      const values = dimKeys.map(k => Math.min(dimensionScores[k], 100) / 100);
+      const angleStep = (Math.PI * 2) / dimensions.length;
+
+      // 背景网格
+      ctx.strokeStyle = '#ddd';
+      for (let level = 1; level <= 4; level++) {
+        const r = (radarRadius * level) / 4;
+        ctx.beginPath();
+        for (let i = 0; i <= dimensions.length; i++) {
+          const angle = i * angleStep - Math.PI / 2;
+          const x = radarCenterX + r * Math.cos(angle);
+          const y = radarCenterY + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // 数据区域
+      ctx.beginPath();
+      values.forEach((val, i) => {
+        const angle = i * angleStep - Math.PI / 2;
+        const x = radarCenterX + radarRadius * val * Math.cos(angle);
+        const y = radarCenterY + radarRadius * val * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      
+      const dataGradient = ctx.createLinearGradient(
+        radarCenterX - radarRadius, radarCenterY - radarRadius,
+        radarCenterX + radarRadius, radarCenterY + radarRadius
+      );
+      dataGradient.addColorStop(0, 'rgba(255, 182, 193, 0.6)');
+      dataGradient.addColorStop(1, 'rgba(221, 160, 221, 0.6)');
+      ctx.fillStyle = dataGradient;
+      ctx.fill();
+      ctx.strokeStyle = '#dda0dd';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 数据点
+      values.forEach((val, i) => {
+        const angle = i * angleStep - Math.PI / 2;
+        const x = radarCenterX + radarRadius * val * Math.cos(angle);
+        const y = radarCenterY + radarRadius * val * Math.sin(angle);
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#dda0dd';
+        ctx.fill();
+      });
+
+      // 维度标签
+      ctx.font = '10px -apple-system, sans-serif';
+      ctx.fillStyle = '#666';
+      dimensions.forEach((dim, i) => {
+        const angle = i * angleStep - Math.PI / 2;
+        const x = radarCenterX + (radarRadius + 18) * Math.cos(angle);
+        const y = radarCenterY + (radarRadius + 18) * Math.sin(angle);
+        ctx.fillText(dim, x, y);
+      });
+
+      // 底部装饰
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.beginPath();
+      ctx.arc(canvas.width / 2, canvas.height + 30, 80, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 水印
+      ctx.fillStyle = '#ccc';
+      ctx.font = '11px -apple-system, sans-serif';
+      ctx.fillText('点击链接测试你的恋爱类型', canvas.width / 2, canvas.height - 20);
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function downloadShareImage() {
+      const canvas = document.getElementById('shareCanvas');
+      const link = document.createElement('a');
+      link.download = '爱情观测试结果.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // ==================== 重置测试 ====================
+    function resetTest() {
+      currentQuestion = 0;
+      answers = {};
+      dimensionScores = {
+        anxiety: 0,
+        avoidance: 0,
+        rational: 0,
+        boundary: 0,
+        need: 0
+      };
+
+      resultScreen.classList.remove('active');
+      shareModal.classList.remove('show');
+      startScreen.classList.add('active');
+    }
+  </script>
+</body>
+</html>
